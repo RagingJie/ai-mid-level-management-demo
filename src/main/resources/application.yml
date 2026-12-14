@@ -14,7 +14,7 @@ ai:
   provider: ${AI_PROVIDER:deepseek}
   chat:
     base-url: ${AI_CHAT_BASE_URL:https://api.deepseek.com}
-    api-key: ${DEEPSEEK_API_KEY:${AI_CHAT_API_KEY:sk-5b04db1afa0b485c942197c83be0c835}}
+    api-key: ${DEEPSEEK_API_KEY:${AI_CHAT_API_KEY:}}
     model: ${AI_CHAT_MODEL:deepseek-flash}
   embedding:
     provider: ${AI_EMBEDDING_PROVIDER:local}
