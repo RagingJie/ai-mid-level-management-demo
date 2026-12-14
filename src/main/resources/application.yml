@@ -1,0 +1,32 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+spring:
+  application:
+    name: ai-adapter-hub
+
+ai:
+  # demo 可在没有外部密钥时运行；配置 openai-compatible 后调用兼容接口。
+  provider: ${AI_PROVIDER:demo}
+  chat:
+    base-url: ${AI_CHAT_BASE_URL:https://api.openai.com/v1}
+    api-key: ${AI_CHAT_API_KEY:}
+    model: ${AI_CHAT_MODEL:gpt-4o-mini}
+  embedding:
+    base-url: ${AI_EMBEDDING_BASE_URL:https://api.openai.com/v1}
+    api-key: ${AI_EMBEDDING_API_KEY:${AI_CHAT_API_KEY:}}
+    model: ${AI_EMBEDDING_MODEL:text-embedding-3-small}
+
+rag:
+  upload-dir: ${RAG_UPLOAD_DIR:./data/uploads}
+  chunk-size: ${RAG_CHUNK_SIZE:800}
+  chunk-overlap: ${RAG_CHUNK_OVERLAP:100}
+  top-k: ${RAG_TOP_K:4}
+
+security:
+  # 演示词表；实际部署应由业务配置维护。
+  sensitive-words: ${SENSITIVE_WORDS:密码,银行卡,身份证号,代考,作弊}
