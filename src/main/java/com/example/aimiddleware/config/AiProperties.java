@@ -4,7 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties(prefix = "ai")
 public class AiProperties {
-    private String provider = "demo";
+    private String provider = "deepseek";
     private Chat chat = new Chat();
     private Embedding embedding = new Embedding();
 
@@ -28,9 +28,12 @@ public class AiProperties {
     }
 
     public static class Embedding {
+        private String provider = "local";
         private String baseUrl;
         private String apiKey;
         private String model;
+        public String getProvider() { return provider; }
+        public void setProvider(String provider) { this.provider = provider; }
         public String getBaseUrl() { return baseUrl; }
         public void setBaseUrl(String baseUrl) { this.baseUrl = baseUrl; }
         public String getApiKey() { return apiKey; }

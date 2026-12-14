@@ -19,10 +19,10 @@
 响应：
 
 ```json
-{"answer":"【本地演示模式】已收到问题……","provider":"demo"}
+{"answer":"真实模型生成的回答","provider":"deepseek"}
 ```
 
-真实模型调用由 `AI_PROVIDER=openai-compatible` 选择。调用方只依赖该接口，不需要知道底层服务商。
+真实模型默认由 DeepSeek 提供。调用方只依赖该接口，不需要知道底层服务商；设置 `AI_PROVIDER=demo` 可切换到本地演示。
 
 ## 上传 RAG 文档
 
@@ -58,7 +58,7 @@
 }
 ```
 
-没有已索引文档时返回 HTTP 400。回答会附带召回来源和相似度分数。
+没有已索引文档时返回 HTTP 400。回答会附带召回来源和相似度分数。DeepSeek 负责聊天生成；Embedding 默认使用本地词面向量。
 
 ## 学生模拟画像
 

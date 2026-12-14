@@ -21,7 +21,7 @@ public class DemoAiGateway implements AiGateway {
             if (context.length() > 360) context = context.substring(0, 360) + "…";
             return "【本地演示回答】以下是检索到的相关资料，真实模型可据此生成自然语言答案：\n" + context;
         }
-        return "【本地演示模式】已收到问题：“" + shorten(userPrompt, 160) + "”。配置 AI_PROVIDER=openai-compatible 后将由所选模型生成回答。";
+        return "【本地演示模式】已收到问题：“" + shorten(userPrompt, 160) + "”。配置 DeepSeek API Key 并使用 AI_PROVIDER=deepseek 后将由 DeepSeek 生成回答。";
     }
 
     @Override

@@ -11,7 +11,7 @@ Invoke-RestMethod -Method Post `
   -Body ([Text.Encoding]::UTF8.GetBytes('{"message":"介绍一下选课流程"}'))
 ```
 
-默认演示模式会返回标注为 `demo` 的结果。
+配置 DeepSeek API Key 后，响应中的 `provider` 应为 `deepseek`。设置 `AI_PROVIDER=demo` 时会返回标注为 `demo` 的演示结果。
 
 ## 上传并检索文档
 

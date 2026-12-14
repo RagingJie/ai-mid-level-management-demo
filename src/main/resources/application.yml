@@ -10,17 +10,17 @@ spring:
     name: ai-adapter-hub
 
 ai:
-  # demo 可在没有外部密钥时运行；配置 openai-compatible 后调用兼容接口。
-  provider: ${AI_PROVIDER:demo}
+  # 默认使用 DeepSeek 聊天 API；设置 AI_PROVIDER=demo 可切回本地演示。
+  provider: ${AI_PROVIDER:deepseek}
   chat:
-    base-url: ${AI_CHAT_BASE_URL:https://api.openai.com/v1}
-    api-key: ${AI_CHAT_API_KEY:}
-    model: ${AI_CHAT_MODEL:gpt-4o-mini}
+    base-url: ${AI_CHAT_BASE_URL:https://api.deepseek.com}
+    api-key: ${DEEPSEEK_API_KEY:${AI_CHAT_API_KEY:sk-5b04db1afa0b485c942197c83be0c835}}
+    model: ${AI_CHAT_MODEL:deepseek-flash}
   embedding:
-    base-url: ${AI_EMBEDDING_BASE_URL:https://api.openai.com/v1}
-    api-key: ${AI_EMBEDDING_API_KEY:${AI_CHAT_API_KEY:}}
-    model: ${AI_EMBEDDING_MODEL:text-embedding-3-small}
-
+    provider: ${AI_EMBEDDING_PROVIDER:local}
+    base-url: ${AI_EMBEDDING_BASE_URL:}
+    api-key: ${AI_EMBEDDING_API_KEY:}
+    model: ${AI_EMBEDDING_MODEL:}
 rag:
   upload-dir: ${RAG_UPLOAD_DIR:./data/uploads}
   chunk-size: ${RAG_CHUNK_SIZE:800}
@@ -30,3 +30,7 @@ rag:
 security:
   # 演示词表；实际部署应由业务配置维护。
   sensitive-words: ${SENSITIVE_WORDS:密码,银行卡,身份证号,代考,作弊}
+logging:
+  level:
+    com.example.aimiddleware: debug
+
