@@ -5,6 +5,7 @@ import com.example.aimiddleware.gateway.AiGateway;
 import com.example.aimiddleware.rag.VectorStore.ScoredChunk;
 import com.example.aimiddleware.rag.VectorStore.StoredChunk;
 import com.example.aimiddleware.security.ContentSafetyService;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -27,6 +29,15 @@ public class RagService {
     private final RagProperties properties;
     private final ContentSafetyService safetyService;
 
+    /**
+     * 创建 RAG 服务并注入网关、内存索引、切片器和安全配置。
+     *
+     * @param aiGateway     负责调用聊天及向量化实现的统一网关
+     * @param vectorStore   保存切片向量并执行相似度检索的内存索引
+     * @param chunker       按字符和句子边界切分文档的组件
+     * @param properties    RAG 文件目录和切片检索参数
+     * @param safetyService 过滤上传文本及清理返回内容的安全服务
+     */
     public RagService(AiGateway aiGateway, VectorStore vectorStore, TextChunker chunker,
                       RagProperties properties, ContentSafetyService safetyService) {
         this.aiGateway = aiGateway;
@@ -36,6 +47,14 @@ public class RagService {
         this.safetyService = safetyService;
     }
 
+    /**
+     * 校验并读取文本文件，过滤内容、切片、向量化、保存文件并写入内存索引。
+     *
+     * @param file 上传的 UTF-8 TXT 或 Markdown 文件
+     * @return 新建文档 ID、脱敏文件名和索引片段数
+     * @throws IllegalArgumentException 文件为空、格式不支持或没有有效文本时抛出
+     * @throws IllegalStateException    文件读写或向量化服务失败时抛出
+     */
     public DocumentUploadResponse upload(MultipartFile file) {
         if (file == null || file.isEmpty()) throw new IllegalArgumentException("请上传非空文件");
         String originalName = file.getOriginalFilename() == null ? "document.txt" : Path.of(file.getOriginalFilename()).getFileName().toString();
@@ -76,6 +95,15 @@ public class RagService {
         }
     }
 
+    /**
+     * 向量化用户问题、召回相似片段，再调用聊天模型生成带来源的答案。
+     *
+     * @param question      用户提出的 RAG 问题
+     * @param requestedTopK 本次最多召回的片段数；为空时使用配置默认值
+     * @return 脱敏答案、底座名称和召回来源列表
+     * @throws IllegalArgumentException 尚无已索引文档时抛出
+     * @throws IllegalStateException    向量化或模型调用失败时抛出
+     */
     public RagChatResponse ask(String question, Integer requestedTopK) {
         if (vectorStore.size() == 0) throw new IllegalArgumentException("请先上传并索引文档");
         long started = System.nanoTime();

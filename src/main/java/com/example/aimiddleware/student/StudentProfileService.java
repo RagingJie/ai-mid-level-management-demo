@@ -27,10 +27,18 @@ public class StudentProfileService {
 
     private final ContentSafetyService safetyService;
 
+    /** 创建学生画像模拟服务并注入返回数据脱敏器。
+     * @param safetyService 用于清理标签文本的安全服务
+     */
     public StudentProfileService(ContentSafetyService safetyService) {
         this.safetyService = safetyService;
     }
 
+    /** 按模拟学生 ID 查询标签、记录不含身份信息的日志并脱敏返回。
+     * @param studentId 用于查找模拟画像的学生 ID
+     * @return 不包含原始学生 ID 的模拟画像标签
+     * @throws NoSuchElementException 没有对应模拟画像时抛出
+     */
     public StudentProfileResponse getProfile(String studentId) {
         log.info("business_call operation=student_profile_lookup");
         List<Tag> tags = mockProfiles.get(studentId.toUpperCase(Locale.ROOT));

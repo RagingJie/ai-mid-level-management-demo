@@ -12,11 +12,19 @@ public class AgentService {
     private final AiGateway aiGateway;
     private final ContentSafetyService safetyService;
 
+    /** 创建 Agent 业务服务并注入统一 AI 网关和安全处理器。
+     * @param aiGateway 当前配置选中的模型适配器
+     * @param safetyService 调用前过滤及返回后脱敏服务
+     */
     public AgentService(AiGateway aiGateway, ContentSafetyService safetyService) {
         this.aiGateway = aiGateway;
         this.safetyService = safetyService;
     }
 
+    /** 过滤用户输入，调用统一网关生成回答，并脱敏结果和记录耗时日志。
+     * @param message 用户提出的问题
+     * @return 包含回答文本和底座标识的响应
+     */
     public ChatResponse chat(String message) {
         long started = System.nanoTime();
         boolean success = false;

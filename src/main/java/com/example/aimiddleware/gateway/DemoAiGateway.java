@@ -14,6 +14,11 @@ public class DemoAiGateway implements AiGateway {
     private static final int DIMENSIONS = 256;
     private static final Pattern TOKEN_PATTERN = Pattern.compile("[\\p{IsHan}]|[\\p{L}\\p{N}]+");
 
+    /** 根据系统提示选择普通演示回复或回显检索片段。
+     * @param systemPrompt 系统提示；包含检索资料时会回显其中的资料
+     * @param userPrompt 用户输入；仅用于普通聊天演示
+     * @return 标注为本地演示模式的文本
+     */
     @Override
     public String chat(String systemPrompt, String userPrompt) {
         if (systemPrompt != null && systemPrompt.contains("检索资料：")) {
@@ -24,6 +29,10 @@ public class DemoAiGateway implements AiGateway {
         return "【本地演示模式】已收到问题：“" + shorten(userPrompt, 160) + "”。配置 DeepSeek API Key 并使用 AI_PROVIDER=deepseek 后将由 DeepSeek 生成回答。";
     }
 
+    /** 使用确定性的词面哈希特征生成归一化向量，便于无外部服务时演示检索。
+     * @param text 要编码的文本
+     * @return 固定为 256 维的归一化向量
+     */
     @Override
     public List<Double> embed(String text) {
         double[] vector = new double[DIMENSIONS];
@@ -48,11 +57,19 @@ public class DemoAiGateway implements AiGateway {
         return result;
     }
 
+    /** 标识当前适配器为本地演示实现。
+     * @return 固定字符串 demo
+     */
     @Override
     public String providerName() {
         return "demo";
     }
 
+    /** 将过长的演示输入截断，避免回显内容占用过多响应空间。
+     * @param value 待截断文本
+     * @param maxLength 最大保留字符数
+     * @return 原文本或截断后附省略号的文本
+     */
     private String shorten(String value, int maxLength) {
         if (value == null) return "";
         return value.length() <= maxLength ? value : value.substring(0, maxLength) + "…";
